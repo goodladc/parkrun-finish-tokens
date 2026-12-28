@@ -240,7 +240,6 @@
 		
 		document.getElementById("qrArea").addEventListener("touchstart", function(event) {
 			touchStartX = event.touches[0].clientX;
-			console.log("Touch started at:", touchStartX);
 		});
 		
 		document.getElementById("qrArea").addEventListener("touchend", function(event) {
@@ -249,8 +248,6 @@
 
 			let distance = touchEndX - touchStartX;
 
-			console.log("Swipe distance:", distance);
-			
 			if (distance < -50) {
 				changeNumber(1);
 			}
