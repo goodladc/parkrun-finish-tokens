@@ -144,7 +144,7 @@
 		
 		<script>
 		
-			alert("Testing latest version - 45");
+			alert("Testing latest version - 50");
 		
 			let qrDisplayed = false;
 			let touchStartX = 0;
@@ -161,6 +161,14 @@
 					console.log("Screen Wake Lock activated");
 				} catch (err) {
 					console.log("Wake Lock failed:", err);
+				}
+			}
+			
+			async function allowScreenSleep() {
+				if (wakeLock !== null) {
+					await wakeLock.release();
+					wakeLock = null;
+					console.log("Screen Wake Lock released");
 				}
 			}
 
