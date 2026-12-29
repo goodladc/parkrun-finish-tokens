@@ -144,7 +144,7 @@
 		
 		<script>
 		
-			alert("Testing latest version - 50");
+			alert("Testing latest version - 100");
 		
 			let qrDisplayed = false;
 			let touchStartX = 0;
@@ -180,6 +180,7 @@
 					display.textContent = "";
 					document.getElementById("qrArea").innerHTML = "";
 					qrDisplayed = false;
+					allowScreenSleep();
 				}
 				
 				if (digit === 0 && display.textContent === "") {
@@ -205,6 +206,7 @@
 				if (qrDisplayed) {
 					document.getElementById("qrArea").innerHTML = "";
 					qrDisplayed = false;
+					allowScreenSleep();
 				}
 
 				let currentNumber = Number(display.textContent) || 0;
@@ -247,6 +249,7 @@
 
 				document.getElementById("confirmButton").classList.remove("ready");
 				qrDisplayed = true;
+				keepScreenAwake();
 			}
 			
 			function changeNumber(amount) {
