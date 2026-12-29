@@ -144,13 +144,14 @@
 		
 		<script>
 		
-			alert("Testing latest version - 100");
+			alert("Testing latest version - 110");
 		
 			let qrDisplayed = false;
 			let touchStartX = 0;
 			let wakeLock = null;
 			
 			async function keepScreenAwake() {
+				if (wakeLock !== null && !wakeLock.released) return;
 				if (!('wakeLock' in navigator)) {
 					console.log("Wake Lock not supported");
 					return;
@@ -170,6 +171,11 @@
 					wakeLock = null;
 					console.log("Screen Wake Lock released");
 				}
+				document.addEventListener("visibilitychange", function() {
+					if (document.visibilityState === "visible" && qrDisplayed) {
+						keepScreenAwake();
+					}
+				});
 			}
 
 			function showDigit(digit) {
