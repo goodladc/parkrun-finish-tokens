@@ -80,6 +80,9 @@
 			#confirmButton.ready {
 				background-color: #2E8B57;
 			}
+			#decrease {
+				transform: rotate(180deg);
+			}
 		</style>
 		
 	</head>
@@ -92,11 +95,11 @@
 		
 		<div class="number-controls">
 
-			<button id="decrease" onclick="changeNumber(-1)">&#x2B05;&#xFE0E;</button>
+			<button id="increase" onclick="changeNumber(1)">➡</button>
 
 			<div id="numberDisplay"></div>
 
-			<button id="increase" onclick="changeNumber(1)">&#x27A1;&#xFE0E;</button>
+			<button id="increase" onclick="changeNumber(1)">➡</button>
 
 		</div>
 		
