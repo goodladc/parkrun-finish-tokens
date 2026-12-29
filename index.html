@@ -57,13 +57,6 @@
 				font-size: 28px;
 				flex: 1;
 			}
-			.qr-box {
-				background-color: white;
-				padding: 12px;
-			}
-			.qr-box img {
-				display: block;
-			}
 			#keypad {
 				display: grid;
 				grid-template-columns: repeat(3, 1fr);
@@ -193,28 +186,24 @@
 
 				let qrText = "P" + number.padStart(4, "0");
 
-				let qrBox = document.createElement("div");
+				let qrArea = document.getElementById("qrArea");
 
-				qrBox.className = "qr-box";
-				
 				qrArea.innerHTML = "";
 
-				qrArea.appendChild(qrBox);
-				
 				let qrSize = Math.min(
 					qrArea.clientWidth - 40,
 					qrArea.clientHeight - 40,
 					150
 				);
 
-				new QRCode(qrBox, {
+				new QRCode(qrArea, {
 					text: qrText,
 					width: qrSize,
 					height: qrSize,
 					colorDark: "#000000",
 					colorLight: "#ffffff"
 				});
-				
+
 				document.getElementById("confirmButton").classList.remove("ready");
 				qrDisplayed = true;
 			}
