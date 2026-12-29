@@ -192,9 +192,11 @@
 
 				let qrText = "P" + number.padStart(4, "0");
 
-				let qrArea = document.getElementById("qrArea");
+				let qrBox = document.createElement("div");
 
-				qrArea.innerHTML = "";
+				qrBox.className = "qr-box";
+
+				qrArea.appendChild(qrBox);
 				
 				let qrSize = Math.min(
 					qrArea.clientWidth - 40,
@@ -202,7 +204,7 @@
 					150
 				);
 
-				new QRCode(qrArea, {
+				new QRCode(qrBox, {
 					text: qrText,
 					width: qrSize,
 					height: qrSize,
