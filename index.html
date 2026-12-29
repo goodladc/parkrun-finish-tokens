@@ -144,10 +144,25 @@
 		
 		<script>
 		
-			alert("Testing latest version - 40");
+			alert("Testing latest version - 45");
 		
 			let qrDisplayed = false;
 			let touchStartX = 0;
+			let wakeLock = null;
+			
+			async function keepScreenAwake() {
+				if (!('wakeLock' in navigator)) {
+					console.log("Wake Lock not supported");
+					return;
+				}
+
+				try {
+					wakeLock = await navigator.wakeLock.request('screen');
+					console.log("Screen Wake Lock activated");
+				} catch (err) {
+					console.log("Wake Lock failed:", err);
+				}
+			}
 
 			function showDigit(digit) {
 
