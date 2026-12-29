@@ -32,14 +32,27 @@
 				margin: 10px 30px;
 			}
 			.number-controls button {
-				font-size: 40px;
-				color: #403F7C;
+				width: 40px;
+				height: 40px;
 				background: none;
 				border: none;
 				cursor: pointer;
+				position: relative;
 			}
-			#decrease {
-				transform: rotate(180deg);
+			.number-controls button::after {
+				content: "";
+				display: block;
+				width: 14px;
+				height: 14px;
+				border-top: 4px solid #403F7C;
+				border-right: 4px solid #403F7C;
+				transform: translate(-50%, -50%) rotate(45deg);
+				position: absolute;
+				top: 50%;
+				left: 50%;
+			}
+			#decrease::after {
+				transform: translate(-50%, -50%) rotate(225deg);
 			}
 			#numberDisplay {
 				background-color: #FBE4D5;
@@ -98,11 +111,11 @@
 		
 		<div class="number-controls">
 
-			<button id="decrease" onclick="changeNumber(1)">➡</button>
+			<button id="decrease" onclick="changeNumber(-1)" aria-label="Decrease number"></button>
 
 			<div id="numberDisplay"></div>
 
-			<button id="increase" onclick="changeNumber(1)">➡</button>
+			<button id="increase" onclick="changeNumber(1)" aria-label="Increase number"></button>
 
 		</div>
 		
@@ -134,7 +147,7 @@
 		
 		<script>
 		
-			alert("Testing latest version - 15");
+			alert("Testing latest version - 25");
 		
 			let qrDisplayed = false;
 			let touchStartX = 0;
